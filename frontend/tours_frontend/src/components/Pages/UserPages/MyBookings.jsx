@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import { Header, Footer } from "../../Reusable/Banner";
 import { MapPin, CalendarDays, Ticket, IndianRupee } from "lucide-react";
@@ -8,18 +7,20 @@ const MyBookings = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const baseUrl = import.meta.env.VITE_BASE_URL;
+
   useEffect(() => {
     const fetchMyBookings = async () => {
       try {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:8484/customer/myBookings",
+          baseUrl + "/customer/myBookings",
           {
             method: "GET",
             headers: {
               Accept: "application/json",
-              Authorization: `Bearer ${token}`,
+              Authorization: "Bearer " + token,
             },
           }
         );
@@ -43,7 +44,7 @@ const MyBookings = () => {
     };
 
     fetchMyBookings();
-  }, []);
+  }, [baseUrl]);
 
   const formatPrice = (price) =>
     new Intl.NumberFormat("en-IN", {
@@ -137,11 +138,12 @@ const MyBookings = () => {
                     </span>
 
                     <span
-                      className={`text-sm font-semibold ${
-                        booking.bookingConfirmed
+                      className={
+                        "text-sm font-semibold " +
+                        (booking.bookingConfirmed
                           ? "text-green-600"
-                          : "text-orange-500"
-                      }`}
+                          : "text-orange-500")
+                      }
                     >
                       {booking.bookingConfirmed
                         ? "Booking Confirmed"

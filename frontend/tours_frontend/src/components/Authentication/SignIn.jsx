@@ -16,7 +16,7 @@ const SignIn = () => {
   const [showPassword, setShowPassword] = useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  
+
   const { loading } = useSelector((state) => state.user);
 
   const toggle = () => {
@@ -24,61 +24,56 @@ const SignIn = () => {
   };
 
   const handleSubmit = async (e) => {
-  e.preventDefault();
+    e.preventDefault();
 
-  const credentials = {
-    email,
-    password,
-  };
+    const credentials = {
+      email,
+      password,
+    };
 
-  try {
-    const result = await dispatch(userLogin(credentials));
+    try {
+      const result = await dispatch(userLogin(credentials));
 
-    if (!result.payload?.data || result.error) {
-      toast.error("Invalid email or password. Please try again!");
+      if (!result.payload?.data || result.error) {
+        toast.error("Invalid email or password. Please try again!");
+        setPassword("");
+        return;
+      }
+
+      const newToken = result.payload.data;
+
+      // Decode the newly generated token
+      const decodedToken = jwtDecode(newToken);
+      const role = decodedToken.role;
+
+      // Store the new token
+      localStorage.setItem("token", newToken);
+
+      toast.success("Login successful!");
+
+      if (role === "ROLE_ADMIN") {
+        navigate("/admin/dashboard");
+      } else if (role === "ROLE_CUSTOMER") {
+        navigate("/user/dashboard");
+      } else {
+        localStorage.removeItem("token");
+        toast.error("Invalid user role.");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      toast.error("Unable to login. Please try again.");
       setPassword("");
-      return;
     }
-
-    const newToken = result.payload.data;
-
-    // Decode the newly generated token
-    const decodedToken = jwtDecode(newToken);
-    const role = decodedToken.role;
-
-    // Store the new token
-    localStorage.setItem("token", newToken);
-
-    toast.success("Login successful!");
-
-    if (role === "ROLE_ADMIN") {
-      navigate("/admin/dashboard");
-    } else if (role === "ROLE_CUSTOMER") {
-      navigate("/user/dashboard");
-    } else {
-      localStorage.removeItem("token");
-      toast.error("Invalid user role.");
-    }
-
-  } catch (error) {
-    console.error("Login error:", error);
-    toast.error("Unable to login. Please try again.");
-    setPassword("");
-  }
-};
-
-   
-
- 
+  };
 
   if (loading) {
     return <div className="flex justify-center font-bold">loading...</div>;
   }
 
- const googleLogin = () => {
-  window.location.href =
-    "http://localhost:8484/oauth2/authorization/google";
-};
+  const googleLogin = () => {
+    window.location.href =
+      "https://tours-and-travels-management-system-haa1.onrender.com/oauth2/authorization/google";
+  };
 
   return (
     <>

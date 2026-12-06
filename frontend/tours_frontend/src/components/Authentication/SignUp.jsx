@@ -56,10 +56,10 @@ const SignUp = () => {
     alert("Terms and Policies - This is a placeholder for actual terms.");
   };
 
- const googleLogin = () => {
-  window.location.href =
-    "http://localhost:8484/oauth2/authorization/google";
-};
+  const googleLogin = () => {
+    window.location.href =
+      "https://tours-and-travels-management-system-haa1.onrender.com/oauth2/authorization/google";
+  };
 
   return (
     <>
