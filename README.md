@@ -2,19 +2,19 @@
 
 
 
-A full-stack Tours and Travels Management System built to simplify travel planning, tour management, and online bookings. The application provides an intuitive interface for customers to explore and book travel plans, while administrators can manage tours, destinations, accommodations, transportation, and customer bookings.
+A full-stack Tours and Travels Management System built to simplify travel planning, tour management, and online bookings. Customers can explore tours, view details, make bookings, and complete online payments. Administrators can manage destinations, lodging, transportation, tours, tickets, and customer bookings.
 
 
 
-The project follows a client-server architecture, integrating a React.js frontend with a Spring Boot REST API backend and PostgreSQL database.
-
-
-
-\\<p align="center">   \\<a href="\[https://docs.google.com/document/d/144co9yDRkcmQIlzcOYuUG-\\\_2vi0Y3yRyDH8-a75mLT0/edit?tab=t.0](https://docs.google.com/document/d/144co9yDRkcmQIlzcOYuUG-\_2vi0Y3yRyDH8-a75mLT0/edit?tab=t.0)">View Project Documentation\\</a> \\</p>
+The application follows a client-server architecture using \*\*React.js\*\*, \*\*Spring Boot\*\*, and \*\*PostgreSQL\*\*.
 
 
 
 
+
+
+
+\[\*\*View Project Documentation\*\*](https://docs.google.com/document/d/144co9yDRkcmQIlzcOYuUG-\_2vi0Y3yRyDH8-a75mLT0/edit?tab=t.0)
 
 
 
@@ -28,15 +28,9 @@ The project follows a client-server architecture, integrating a React.js fronten
 
 \- \[Project Overview](#project-overview)
 
-\- \[Project UI](#project-ui)
+\- \[Application Screenshots](#application-screenshots)
 
 \- \[Features](#features)
-
-&#x20; - \[Administrator Module](#1-administrator-module)
-
-&#x20; - \[Customer Module](#2-customer-module)
-
-&#x20; - \[Functional Features](#functional-features)
 
 \- \[Application Architecture](#application-architecture)
 
@@ -45,14 +39,6 @@ The project follows a client-server architecture, integrating a React.js fronten
 \- \[Project Structure](#project-structure)
 
 \- \[Installation and Setup](#installation-and-setup)
-
-&#x20; - \[Prerequisites](#prerequisites)
-
-&#x20; - \[Clone Repository](#1-clone-the-repository)
-
-&#x20; - \[Backend Setup](#2-backend-setup)
-
-&#x20; - \[Frontend Setup](#3-frontend-setup)
 
 \- \[Swagger API Documentation](#swagger-api-documentation)
 
@@ -72,29 +58,29 @@ The project follows a client-server architecture, integrating a React.js fronten
 
 
 
-The Tours and Travels Management System is designed to provide a centralized platform for managing travel packages and customer bookings.
+The Tours and Travels Management System provides a centralized platform for managing travel packages and customer bookings.
 
 
 
-It offers two main modules:
+It has two main modules:
 
 
 
 \- \*\*Administrator:\*\* Manages destinations, lodging, transportation, tours, ticket availability, and customer bookings.
 
-\- \*\*Customer:\*\* Registers, logs in, explores available tours, views tour details, makes bookings, and completes online payments.
+\- \*\*Customer:\*\* Registers, logs in, explores tours, views tour details, makes bookings, and completes online payments.
 
 
 
-The frontend communicates with the backend through RESTful APIs. The backend handles business logic, authentication, authorization, database operations, and third-party integrations.
+The React frontend communicates with the Spring Boot backend through REST APIs. The backend manages business logic, authentication, authorization, database operations, and third-party integrations.
 
 
 
-\## Project UI
+\## Application Screenshots
 
 
 
-\### Application Screenshots
+\### Project UI
 
 
 
@@ -160,11 +146,7 @@ The frontend communicates with the backend through RESTful APIs. The backend han
 
 
 
-\### Functional Features
-
-
-
-\#### 1. Security and Authentication
+\### 3. Security and Authentication
 
 
 
@@ -182,23 +164,7 @@ The frontend communicates with the backend through RESTful APIs. The backend han
 
 
 
-\#### 2. User Experience
-
-
-
-\- Responsive user interface.
-
-\- Dynamic navigation and protected routes.
-
-\- Search and filtering functionality.
-
-\- Dedicated administrator and customer dashboards.
-
-\- User-friendly booking and tour management workflows.
-
-
-
-\#### 3. Data Management
+\### 4. Data Management
 
 
 
@@ -210,11 +176,11 @@ The frontend communicates with the backend through RESTful APIs. The backend han
 
 \- Input validation and custom exception handling.
 
-\- Automated image deletion and image management.
+\- Image management and deletion.
 
 
 
-\#### 4. Payment Integration
+\### 5. Payment and Image Integration
 
 
 
@@ -222,19 +188,11 @@ The frontend communicates with the backend through RESTful APIs. The backend han
 
 \- Backend payment processing and transaction handling.
 
-
-
-\#### 5. Image Management
-
-
-
 \- Cloudinary integration for image uploads and storage.
 
-\- Image management for tours and related entities.
 
 
-
-\#### 6. API Documentation and Logging
+\### 6. API Documentation and Logging
 
 
 
@@ -243,16 +201,6 @@ The frontend communicates with the backend through RESTful APIs. The backend han
 \- Structured logging using SLF4J and Logback.
 
 \- Custom exceptions and centralized exception handling.
-
-
-
-\#### 7. Additional Integrations
-
-
-
-\- Google OAuth2 authentication.
-
-\- WhatsApp integration for customer communication.
 
 
 
@@ -270,67 +218,69 @@ The application uses a client-server architecture with three main layers.
 
 ```text
 
-&#x20;            CUSTOMER / ADMIN
+&#x20;             CUSTOMER / ADMIN
 
-&#x20;                   |
+&#x20;                    |
 
-&#x20;                   v
+&#x20;                    v
 
-&#x20;         REACT.JS FRONTEND
+&#x20;            REACT.JS FRONTEND
 
-&#x20;         -----------------
+&#x20;            -----------------
 
-&#x20;         React Components
+&#x20;            React Components
 
-&#x20;         Redux State Management
+&#x20;            Redux State Management
 
-&#x20;         React Router
+&#x20;            React Router
 
-&#x20;         Axios API Requests
+&#x20;            Axios API Requests
 
-&#x20;                   |
+&#x20;                    |
 
-&#x20;                   | HTTP / REST APIs
+&#x20;                    | HTTP / REST APIs
 
-&#x20;                   v
+&#x20;                    |
 
-&#x20;         SPRING BOOT BACKEND
+&#x20;                    v
 
-&#x20;         -------------------
+&#x20;            SPRING BOOT BACKEND
 
-&#x20;         REST Controllers
+&#x20;            -------------------
 
-&#x20;         Service Layer
+&#x20;            REST Controllers
 
-&#x20;         Spring Security
+&#x20;            Service Layer
 
-&#x20;         JWT Authentication
+&#x20;            Spring Security
 
-&#x20;         OAuth2 Integration
+&#x20;            JWT Authentication
 
-&#x20;         Spring Data JPA
+&#x20;            OAuth2 Integration
 
-&#x20;                   |
+&#x20;            Spring Data JPA
 
-&#x20;                   v
+&#x20;                    |
 
-&#x20;            POSTGRESQL
+&#x20;                    v
 
-&#x20;             DATABASE
+&#x20;               POSTGRESQL
+
+&#x20;                DATABASE
 
 
 
-&#x20;         External Integrations
+&#x20;            External Integrations
 
-&#x20;         ---------------------
+&#x20;            ---------------------
 
-&#x20;         Razorpay
+&#x20;            Razorpay
 
-&#x20;         Cloudinary
+&#x20;            Cloudinary
 
-&#x20;         Google OAuth2
+&#x20;            Google OAuth2
 
-&#x20;         WhatsApp
+&#x20;            WhatsApp
 
 ```
 
@@ -366,16 +316,6 @@ The application uses a client-server architecture with three main layers.
 
 
 
-
-
-
-
-\\
-
-
-
-
-
 \- Java 21
 
 \- Spring Boot 3
@@ -404,18 +344,6 @@ The application uses a client-server architecture with three main layers.
 
 
 
-
-
-
-
-
-
-\\
-
-
-
-
-
 \- React.js
 
 \- JavaScript
@@ -436,10 +364,6 @@ The application uses a client-server architecture with three main layers.
 
 
 
-
-
-
-
 \- PostgreSQL
 
 
@@ -448,21 +372,13 @@ The application uses a client-server architecture with three main layers.
 
 
 
+\- \*\*Cloudinary:\*\* Image upload and storage.
 
+\- \*\*Razorpay:\*\* Online payment processing.
 
-\\
+\- \*\*Google OAuth2:\*\* Social authentication.
 
-
-
-
-
-\- Cloudinary – Image upload and storage.
-
-\- Razorpay – Online payment processing.
-
-\- Google OAuth2 – Social authentication.
-
-\- WhatsApp API – Customer communication.
+\- \*\*WhatsApp API:\*\* Customer communication.
 
 
 
@@ -470,15 +386,15 @@ The application uses a client-server architecture with three main layers.
 
 
 
+\- IntelliJ IDEA
 
+\- Visual Studio Code
 
+\- Maven
 
+\- Git and GitHub
 
-
-
-\\
-
-
+\- Postman
 
 
 
@@ -742,7 +658,7 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 
 
-Example:
+Example configuration:
 
 
 
@@ -944,11 +860,7 @@ After starting the backend, open:
 
 
 
-```text
-
-http://localhost:8484/swagger-ui/index.html
-
-```
+\[http://localhost:8484/swagger-ui/index.html](http://localhost:8484/swagger-ui/index.html)
 
 
 
@@ -992,7 +904,7 @@ For additional information about the application, implementation, and project de
 
 
 
-This project is licensed under the MIT License. See the \[LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the \[LICENSE](backend/tours\_telusko/LICENSE) file for details.
 
 
 
@@ -1000,11 +912,7 @@ This project is licensed under the MIT License. See the \[LICENSE](LICENSE) file
 
 
 
-\\<p align="center">
-
-\&#x20; Developed as a Full Stack Development Project
-
-\\</p>
+\\<p align="center">   Developed as a Full Stack Development Project \\</p>
 
 
 
