@@ -147,26 +147,38 @@ public class SecurityConfig {
                 .build();
     }
 
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        logger.info("Configuring CORS Configuration.");
-        CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(Arrays.asList(
-        	    "http://localhost:5174",
-        	    "http://localhost:5175",
-        	    "http://localhost:5173",
-        	    "http://localhost:5176",
-        	    "http://localhost:5177"
-        	));// Replace with your frontend URL
-        configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        configuration.setAllowedHeaders(Arrays.asList("authorization", "content-type", "x-auth-token"));
-        configuration.setExposedHeaders(Arrays.asList("x-auth-token"));
-        configuration.setAllowCredentials(true);
+          
+@Bean
+public CorsConfigurationSource corsConfigurationSource() {
+    logger.info("Configuring CORS Configuration.");
 
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
+    CorsConfiguration configuration = new CorsConfiguration();
 
-        logger.info("CORS Configuration successfully set.");
-        return source;
-    }
+    configuration.setAllowedOrigins(Arrays.asList(
+            "http://localhost:5174",
+            "http://localhost:5175",
+            "http://localhost:5173",
+            "http://localhost:5176",
+            "http://localhost:5177",
+            "https://travora-jet.vercel.app"
+    ));
+
+    configuration.setAllowedMethods(Arrays.asList(
+            "GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"
+    ));
+
+    configuration.setAllowedHeaders(Arrays.asList("*"));
+    configuration.setExposedHeaders(Arrays.asList("x-auth-token"));
+    configuration.setAllowCredentials(true);
+
+    UrlBasedCorsConfigurationSource source =
+            new UrlBasedCorsConfigurationSource();
+
+    source.registerCorsConfiguration("/**", configuration);
+
+    logger.info("CORS Configuration successfully set.");
+
+    return source;
+}
+
 }
