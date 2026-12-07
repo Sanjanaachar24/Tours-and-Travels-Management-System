@@ -154,7 +154,7 @@ public CorsConfigurationSource corsConfigurationSource() {
 
     CorsConfiguration configuration = new CorsConfiguration();
 
-    configuration.setAllowedOrigins(Arrays.asList(
+    configuration.setAllowedOriginPatterns(Arrays.asList(
             "http://localhost:5174",
             "http://localhost:5175",
             "http://localhost:5173",
@@ -182,3 +182,4 @@ public CorsConfigurationSource corsConfigurationSource() {
 }
 
 }
+
