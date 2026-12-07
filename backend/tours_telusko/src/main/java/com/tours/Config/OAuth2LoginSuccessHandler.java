@@ -71,7 +71,7 @@ public class OAuth2LoginSuccessHandler extends SimpleUrlAuthenticationSuccessHan
         String token = jwtService.generateToken(user.getEmail());
 
         // Redirect to React frontend
-        String redirectUrl = "http://localhost:5174/authSuccess";
+        String redirectUrl = "https://travora-jet.vercel.app/authSuccess";
 
         String finalRedirectUrl = UriComponentsBuilder
                 .fromUriString(redirectUrl)

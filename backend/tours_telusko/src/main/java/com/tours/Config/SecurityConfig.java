@@ -160,7 +160,7 @@ public CorsConfigurationSource corsConfigurationSource() {
             "http://localhost:5173",
             "http://localhost:5176",
             "http://localhost:5177",
-            "https://travora-jet.vercel.app"
+            "https://*.vercel.app"
     ));
 
     configuration.setAllowedMethods(Arrays.asList(
