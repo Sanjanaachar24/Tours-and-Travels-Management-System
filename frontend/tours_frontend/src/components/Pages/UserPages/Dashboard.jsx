@@ -109,7 +109,7 @@ const UserDashboard = () => {
 
   const handleContactSupport = () => {
     window.open(
-      "https://api.whatsapp.com/send?phone=919008963671&text=Hello, Welcome to tours chat support!",
+      "https://api.whatsapp.com/send?phone=918217665383&text=Hello, Welcome to tours chat support!",
       "_blank"
     );
   };
