@@ -1,5 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { Eye, EyeOff, LogIn, Moon, Sun } from "lucide-react";
+
+import React, { useState } from "react";
+import {
+  Eye,
+  EyeOff,
+  LogIn,
+  Moon,
+  Sun,
+  Loader2,
+} from "lucide-react";
 
 import googleIMg from "../../assets/Images/Google.svg.webp";
 import { Link, useNavigate } from "react-router-dom";
@@ -25,6 +33,8 @@ const SignUp = () => {
   const handleSubmit = (e) => {
     e.preventDefault();
 
+    if (loading) return;
+
     // Only proceed if terms are agreed
     if (!agreedToTerms) {
       alert("Please agree to the Terms and Policies");
@@ -35,12 +45,13 @@ const SignUp = () => {
       name,
       email,
       password,
-      enabled: agreedToTerms, // Only set to true if terms are agreed
+      enabled: agreedToTerms,
     };
 
     dispatch(userSignUP(credentials)).then((res) => {
       console.log(res);
-      if (res?.payload?.error) {
+
+      if (res?.payload?.error || res.error) {
         console.log(res?.payload?.error);
         setName("");
         setPassword("");
@@ -65,6 +76,7 @@ const SignUp = () => {
     <>
       <div className={darkMode ? "dark" : ""}>
         <div className="flex flex-col justify-center flex-1 min-h-screen px-6 py-4 lg:px-8 dark:bg-slate-900">
+
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
             {darkMode ? (
               <LogIn className="m-auto text-white size-14" />
@@ -79,6 +91,7 @@ const SignUp = () => {
 
           <div className="relative mt-3 sm:mx-auto sm:w-full sm:max-w-sm">
             <form className="space-y-5" onSubmit={handleSubmit}>
+
               <div>
                 <label
                   htmlFor="username"
@@ -86,6 +99,7 @@ const SignUp = () => {
                 >
                   Name
                 </label>
+
                 <div className="mt-2">
                   <input
                     id="username"
@@ -95,8 +109,9 @@ const SignUp = () => {
                     autoComplete="username"
                     placeholder="enter your name"
                     value={name}
+                    disabled={loading}
                     onChange={(e) => setName(e.target.value)}
-                    className="block w-full rounded-md"
+                    className="block w-full rounded-md disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -108,6 +123,7 @@ const SignUp = () => {
                 >
                   Email
                 </label>
+
                 <div className="mt-2">
                   <input
                     id="email"
@@ -117,8 +133,9 @@ const SignUp = () => {
                     autoComplete="email"
                     placeholder="enter your email"
                     value={email}
+                    disabled={loading}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="block w-full rounded-md"
+                    className="block w-full rounded-md disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -132,6 +149,7 @@ const SignUp = () => {
                     Password
                   </label>
                 </div>
+
                 <div className="relative mt-2">
                   <input
                     id="password"
@@ -140,11 +158,14 @@ const SignUp = () => {
                     required
                     autoComplete="current-password"
                     value={password}
+                    disabled={loading}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="block w-full rounded-md"
+                    className="block w-full rounded-md disabled:opacity-60"
                   />
+
                   <button
                     type="button"
+                    disabled={loading}
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute inset-y-0 right-0 flex items-center pr-3 text-gray-500"
                   >
@@ -163,9 +184,11 @@ const SignUp = () => {
                   name="terms"
                   type="checkbox"
                   checked={agreedToTerms}
+                  disabled={loading}
                   onChange={() => setAgreedToTerms(!agreedToTerms)}
                   className="w-4 h-4 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500"
                 />
+
                 <label
                   htmlFor="terms"
                   className="block ml-2 text-sm text-gray-900 dark:text-slate-200"
@@ -173,6 +196,7 @@ const SignUp = () => {
                   I agree to the{" "}
                   <button
                     type="button"
+                    disabled={loading}
                     onClick={openTermsModal}
                     className="text-indigo-600 hover:text-indigo-500 dark:text-indigo-400 dark:hover:text-indigo-300"
                   >
@@ -184,12 +208,20 @@ const SignUp = () => {
               <div>
                 <button
                   type="submit"
-                  className="w-full py-2 text-white bg-indigo-600 rounded-md shadow-sm hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed"
-                  // disabled={!agreedToTerms}
+                  disabled={loading}
+                  className="w-full py-2 text-white bg-indigo-600 rounded-md shadow-sm hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  {loading ? "loading" : "Sign Up"}
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      Creating account...
+                    </>
+                  ) : (
+                    "Sign Up"
+                  )}
                 </button>
               </div>
+
             </form>
 
             <p className="mt-5 text-sm text-center text-gray-500">
@@ -205,14 +237,23 @@ const SignUp = () => {
             <p className="mt-3 text-sm text-center text-gray-900 dark:text-white">
               or continue with
             </p>
-            <button className="mt-3 flex items-center w-40 m-auto justify-center rounded-md px-3 py-1.5 text-sm font-semibold leading-6 dark:text-white text-black border border-slate-400 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600" onClick={googleLogin}>
+
+            <button
+              type="button"
+              disabled={loading}
+              onClick={googleLogin}
+              className="mt-3 flex items-center w-40 m-auto justify-center rounded-md px-3 py-1.5 text-sm font-semibold leading-6 dark:text-white text-black border border-slate-400 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-60"
+            >
               <img src={googleIMg} alt="Google" className="mr-2 size-4" />
               Google
             </button>
+
           </div>
         </div>
+
         <div className="absolute top-5 right-5 md:right-12">
           <button
+            type="button"
             className={
               darkMode
                 ? "border border-white size-8 rounded-lg flex items-center justify-center shadow-lg"

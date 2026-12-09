@@ -1,5 +1,13 @@
-import React, { useState } from "react";
-import { Eye, EyeOff, LogIn, Moon, Sun } from "lucide-react";
+
+import React, { useState, useEffect } from "react";
+import {
+  Eye,
+  EyeOff,
+  LogIn,
+  Moon,
+  Sun,
+  Loader2,
+} from "lucide-react";
 
 import googleIMg from "../../assets/Images/Google.svg.webp";
 import { Link, useNavigate } from "react-router-dom";
@@ -12,12 +20,30 @@ const SignIn = () => {
   const [darkMode, setDarkMode] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  // const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [connectingMessage, setConnectingMessage] = useState(false);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
   const { loading } = useSelector((state) => state.user);
+
+  // Show a helpful message if login takes more than 2.5 seconds
+  useEffect(() => {
+    let timer;
+
+    if (loading) {
+      setConnectingMessage(false);
+
+      timer = setTimeout(() => {
+        setConnectingMessage(true);
+      }, 2500);
+    } else {
+      setConnectingMessage(false);
+    }
+
+    return () => clearTimeout(timer);
+  }, [loading]);
 
   const toggle = () => {
     setDarkMode(!darkMode);
@@ -25,6 +51,8 @@ const SignIn = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (loading) return;
 
     const credentials = {
       email,
@@ -59,6 +87,7 @@ const SignIn = () => {
         localStorage.removeItem("token");
         toast.error("Invalid user role.");
       }
+
     } catch (error) {
       console.error("Login error:", error);
       toast.error("Unable to login. Please try again.");
@@ -66,11 +95,9 @@ const SignIn = () => {
     }
   };
 
-  if (loading) {
-    return <div className="flex justify-center font-bold">loading...</div>;
-  }
-
   const googleLogin = () => {
+    if (loading) return;
+
     window.location.href =
       "https://tours-and-travels-management-system-haa1.onrender.com/oauth2/authorization/google";
   };
@@ -79,6 +106,7 @@ const SignIn = () => {
     <>
       <div className={darkMode ? "dark" : ""}>
         <div className="flex flex-col justify-center flex-1 min-h-screen px-6 py-8 lg:px-8 dark:bg-slate-900">
+
           <div className="sm:mx-auto sm:w-full sm:max-w-sm">
             {darkMode ? (
               <LogIn className="m-auto text-white size-14" />
@@ -105,6 +133,7 @@ const SignIn = () => {
                 >
                   Email
                 </label>
+
                 <div className="mt-2">
                   <input
                     id="email"
@@ -114,8 +143,9 @@ const SignIn = () => {
                     autoComplete="email"
                     placeholder="enter your email"
                     value={email}
+                    disabled={loading}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="block w-full mt-1 rounded-md"
+                    className="block w-full mt-1 rounded-md disabled:opacity-60"
                   />
                 </div>
               </div>
@@ -127,6 +157,7 @@ const SignIn = () => {
                 >
                   Password
                 </label>
+
                 <div className="relative mt-2">
                   <input
                     id="password"
@@ -135,11 +166,14 @@ const SignIn = () => {
                     required
                     autoComplete="current-password"
                     value={password}
+                    disabled={loading}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="block w-full mt-1 rounded-md"
+                    className="block w-full mt-1 rounded-md disabled:opacity-60"
                   />
+
                   <button
                     type="button"
+                    disabled={loading}
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute inset-y-0 right-0 flex items-center pr-3"
                   >
@@ -155,10 +189,29 @@ const SignIn = () => {
               <div>
                 <button
                   type="submit"
-                  className="w-full py-2 text-white bg-indigo-600 rounded-md shadow-sm hover:bg-indigo-500"
+                  disabled={loading}
+                  className="w-full py-2 text-white bg-indigo-600 rounded-md shadow-sm hover:bg-indigo-500 disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >
-                  Sign in
+                  {loading ? (
+                    <>
+                      <Loader2 className="w-5 h-5 animate-spin" />
+                      Signing you in...
+                    </>
+                  ) : (
+                    "Sign in"
+                  )}
                 </button>
+
+                {loading && connectingMessage && (
+                  <p
+                    className="mt-3 text-sm text-center text-indigo-600 dark:text-indigo-300"
+                    role="status"
+                    aria-live="polite"
+                  >
+                    Connecting to the server. This may take a moment.
+                    Please wait...
+                  </p>
+                )}
               </div>
             </form>
 
@@ -175,17 +228,26 @@ const SignIn = () => {
             <p className="mt-3 text-sm text-center text-gray-900 dark:text-white">
               or continue with
             </p>
+
             <button
-              className="mt-3 flex items-center w-40 m-auto justify-center rounded-md px-3 py-1.5 text-sm font-semibold leading-6 dark:text-white text-black border border-slate-400 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+              type="button"
+              disabled={loading}
               onClick={googleLogin}
+              className="mt-3 flex items-center w-40 m-auto justify-center rounded-md px-3 py-1.5 text-sm font-semibold leading-6 dark:text-white text-black border border-slate-400 shadow-sm hover:bg-slate-100 dark:hover:bg-slate-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600 disabled:opacity-60"
             >
-              <img src={googleIMg} alt="Google" className="mr-2 size-4" />
+              <img
+                src={googleIMg}
+                alt="Google"
+                className="mr-2 size-4"
+              />
               Google
             </button>
           </div>
         </div>
+
         <div className="absolute top-5 right-5 md:right-12">
           <button
+            type="button"
             className={
               darkMode
                 ? "border border-white size-8 rounded-lg flex items-center justify-center shadow-lg"
@@ -193,7 +255,11 @@ const SignIn = () => {
             }
             onClick={toggle}
           >
-            {darkMode ? <Moon className="text-white" /> : <Sun />}
+            {darkMode ? (
+              <Moon className="text-white" />
+            ) : (
+              <Sun />
+            )}
           </button>
         </div>
       </div>
